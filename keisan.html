@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>歯科医院の空き枠は月いくら？ 売れ残り金額の計算｜apomi</title>
-<meta name="description" content="歯科医院の空き枠は月いくら売れ残っている？ 診療時間・チェアの台数・診療日数・埋まり率を入れると、空いている時間を金額に直して表示します。登録不要・無料。">
+<title>1分診断｜歯科医院の空き枠は月いくら？ 売れ残り金額の計算｜apomi</title>
+<meta name="description" content="1分診断：歯科医院の空き枠は月いくら売れ残っている？ 診療時間・チェアの台数・診療日数・埋まり率を入れると、空いている時間を金額に直して表示します。登録不要・無料。">
 <link rel="canonical" href="https://apomi.jp/keisan.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="apomi（アポミ）">
-<meta property="og:title" content="歯科医院の空き枠は月いくら？ 売れ残り金額の計算｜apomi">
-<meta property="og:description" content="歯科医院の空き枠は月いくら売れ残っている？ 診療時間・チェアの台数・診療日数・埋まり率を入れると、空いている時間を金額に直して表示します。登録不要・無料。">
+<meta property="og:title" content="1分診断｜歯科医院の空き枠は月いくら？ 売れ残り金額の計算｜apomi">
+<meta property="og:description" content="1分診断：歯科医院の空き枠は月いくら売れ残っている？ 診療時間・チェアの台数・診療日数・埋まり率を入れると、空いている時間を金額に直して表示します。登録不要・無料。">
 <meta property="og:url" content="https://apomi.jp/keisan.html">
-<meta property="og:image" content="https://apomi.jp/apomi_og.png">
+<meta property="og:image" content="https://apomi.jp/apomi_og_keisan.png">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@apomi_jp">
@@ -55,19 +55,33 @@
  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
  th{background:var(--mint)}
  td.n{text-align:right;font-variant-numeric:tabular-nums}
+ .hero{display:flex;align-items:center;gap:14px}
+ .hero img{width:110px;height:auto;flex:none}
+ @media (max-width:560px){.hero img{width:72px}h1{font-size:20px}}
+ .tag{display:inline-block;background:var(--amber);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:2px 12px}
+ .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+ .chips button{font:inherit;font-size:13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer}
+ .chips button.on{border-color:var(--green);background:var(--mint);color:var(--green-d);font-weight:700}
+ .share{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+ .share a,.share button{font:inherit;font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 16px;cursor:pointer;border:0}
+ .share .x{background:#111;color:#fff}.share .line{background:#06c755;color:#fff}
+ .share button{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+ .next{margin-top:14px;padding-top:12px;border-top:1px dashed var(--amber);font-size:15px}
  footer{margin-top:40px;padding:22px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-align:center}
  footer a{color:var(--green-d)}
 </style></head><body>
 
 <header><div class="wrap">
 <a class="brand" href="https://apomi.jp/">apomi</a>
-<h1>歯科医院の空き枠は、月いくら売れ残っている？</h1>
+<div class="hero"><img src="screens/keisan_apomi.png" alt="アポミちゃん">
+<div><span class="tag">1分診断・無料・登録なし</span>
+<h1>あなたの医院の空き枠は、<br>月いくら売れ残っている？</h1></div></div>
 <p class="lead">予約枠は「在庫」です。埋まらなかった時間、それは売れ残りです。<br>
-4つの数字を入れると、空いている時間を金額に直して表示します。</p>
+4つの数字を入れるだけで、空いている時間を金額に直して表示します。</p>
 </div></header>
 
 <main class="wrap">
-<h2>売れ残り金額の計算</h2>
+<h2>4つの数字を入れてください</h2>
 <div class="card">
 <div class="grid">
  <label>1日の診療時間
@@ -80,7 +94,9 @@
   <span class="inp"><input type="number" id="days" min="1" max="31" step="1" value="20"> 日</span></label>
  <label>予約の埋まり率
   <span class="hint">予約が入っている時間 ÷ 予約を入れられる時間</span>
-  <span class="inp"><input type="number" id="rate" min="0" max="100" step="1" value="80"> ％</span></label>
+  <span class="inp"><input type="number" id="rate" min="0" max="100" step="1" value="80"> ％</span>
+  <span class="hint">分からなければ、感覚で選んでください</span>
+  <span class="chips" id="chips"><button type="button" data-v="90">ほぼ満杯（90％）</button><button type="button" data-v="80" class="on">けっこう埋まる（80％）</button><button type="button" data-v="70">空きが目立つ（70％）</button><button type="button" data-v="60">空きが多い（60％）</button></span></label>
  <label>チェア1台・1時間あたりの売上
   <span class="hint">初期値は全国平均の目安。自院の数字は「月の医業収入 ÷（1日の診療時間×台数×診療日数）」で出せます</span>
   <span class="inp"><input type="number" id="price" min="0" step="100" value="8000"> 円</span></label>
@@ -96,10 +112,17 @@
   <div><span>1年にすると</span><b id="outYear">—</b></div>
  </div>
  <div class="up" id="outUp"></div>
+ <div class="share">
+  <a class="x" id="shareX" href="#" target="_blank" rel="noopener">Xで紹介する</a>
+  <a class="line" id="shareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+  <button type="button" id="copyLink">このページのリンクをコピー</button>
+ </div>
+ <div class="next">自院の<b>本当の</b>埋まり率と売れ残りは、予約一覧から出せます。<br>
+ <a href="https://apomi.jp/trial.html">お試し版（無料・インストール不要）で出してみる →</a></div>
 </div>
 <p class="note">※ 計算結果は目安です。実際の売上や利益を約束するものではありません。経営の判断は、医院の実際の数字をもとに行ってください。<br>
 ※ 全国平均の目安（8,000円）は、第24回医療経済実態調査をもとにした概算です。<br>
-※ 入れた数字はこのページの中だけで計算し、どこにも送りません。</p>
+※ 入れた数字はこのページの中だけで計算し、どこにも送りません。「Xで紹介する」「LINEで送る」を押したときだけ、表示中の金額が投稿文に入ります（送る前に文章を確かめられます）。</p>
 
 <h2>計算のしかた</h2>
 <table>
@@ -162,6 +185,12 @@
     document.getElementById('outFree').textContent = hrs(free);
     document.getElementById('outDay').textContent = days > 0 ? yen(month / days) : '—';
     document.getElementById('outYear').textContent = yen(month * 12);
+    var msg = '歯科医院の空き枠、1か月で' + yen(month) + 'ぶん売れ残っているかも（目安）。予約枠は在庫。1分で計算できました';
+    var url = 'https://apomi.jp/keisan.html';
+    document.getElementById('shareX').href = 'https://x.com/intent/post?text=' + encodeURIComponent(msg + ' #歯科医院経営') + '&url=' + encodeURIComponent(url);
+    document.getElementById('shareLine').href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(msg);
+    var chips = document.querySelectorAll('#chips button');
+    for (var i = 0; i < chips.length; i++) chips[i].className = (+chips[i].getAttribute('data-v') === rate) ? 'on' : '';
     var up = document.getElementById('outUp');
     if (rate < 100 && cap > 0 && price > 0) {
       var step = Math.min(5, 100 - rate);
@@ -172,6 +201,19 @@
   }
   ['hours', 'chairs', 'days', 'rate', 'price'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', calc);
+  });
+  document.getElementById('chips').addEventListener('click', function (e) {
+    var v = e.target.getAttribute && e.target.getAttribute('data-v');
+    if (!v) return;
+    document.getElementById('rate').value = v;
+    calc();
+  });
+  document.getElementById('copyLink').addEventListener('click', function () {
+    var b = this;
+    function done() { b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = 'このページのリンクをコピー'; }, 2000); }
+    try {
+      navigator.clipboard.writeText('https://apomi.jp/keisan.html').then(done, function () { prompt('このリンクをコピーしてください', 'https://apomi.jp/keisan.html'); });
+    } catch (err) { prompt('このリンクをコピーしてください', 'https://apomi.jp/keisan.html'); }
   });
   calc();
 })();
