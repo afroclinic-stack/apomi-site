@@ -62,11 +62,13 @@
  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
  .chips button{font:inherit;font-size:13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer}
  .chips button.on{border-color:var(--green);background:var(--mint);color:var(--green-d);font-weight:700}
- .share{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+ .share{margin-top:14px;padding-top:12px;border-top:1px dashed var(--amber);display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
  .share a,.share button{font:inherit;font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 16px;cursor:pointer;border:0}
  .share .x{background:#111;color:#fff}.share .line{background:#06c755;color:#fff}
  .share button{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
- .next{margin-top:14px;padding-top:12px;border-top:1px dashed var(--amber);font-size:15px}
+ .next{margin-top:14px;font-size:15px}
+ .price{margin-top:6px;font-size:14px}
+ .price a{color:var(--green-d);margin-left:6px}
  footer{margin-top:40px;padding:22px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-align:center}
  footer a{color:var(--green-d)}
 </style></head><body>
@@ -77,11 +79,11 @@
 <div><span class="tag">1分診断・無料・登録なし</span>
 <h1>あなたの医院の空き枠は、<br>月いくら売れ残っている？</h1></div></div>
 <p class="lead">予約枠は「在庫」です。埋まらなかった時間、それは売れ残りです。<br>
-4つの数字を入れるだけで、空いている時間を金額に直して表示します。</p>
+5つの数字を入れるだけで、空いている時間を金額に直して表示します。</p>
 </div></header>
 
 <main class="wrap">
-<h2>4つの数字を入れてください</h2>
+<h2>5つの数字を入れてください</h2>
 <div class="card">
 <div class="grid">
  <label>1日の診療時間
@@ -112,13 +114,14 @@
   <div><span>1年にすると</span><b id="outYear">—</b></div>
  </div>
  <div class="up" id="outUp"></div>
+ <div class="next">自院の<b>本当の</b>埋まり率と売れ残りは、予約一覧から出せます。<br>
+ <a class="btn" href="https://apomi.jp/trial.html">お試し版（無料・インストール不要）で出してみる →</a>
+ <div class="price">apomi は <b>月額3,300円</b>（税込）。最初の7日間は無料で使えます。<a href="https://apomi.jp/moushikomi.html">料金とお申し込み</a></div></div>
  <div class="share">
   <a class="x" id="shareX" href="#" target="_blank" rel="noopener">Xで紹介する</a>
   <a class="line" id="shareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
   <button type="button" id="copyLink">このページのリンクをコピー</button>
  </div>
- <div class="next">自院の<b>本当の</b>埋まり率と売れ残りは、予約一覧から出せます。<br>
- <a href="https://apomi.jp/trial.html">お試し版（無料・インストール不要）で出してみる →</a></div>
 </div>
 <p class="note">※ 計算結果は目安です。実際の売上や利益を約束するものではありません。経営の判断は、医院の実際の数字をもとに行ってください。<br>
 ※ 全国平均の目安（8,000円）は、第24回医療経済実態調査をもとにした概算です。<br>
